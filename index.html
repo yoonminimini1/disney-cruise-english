@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b2b48">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cruise English">
+<meta name="description" content="싱가포르 디즈니 크루즈 여행을 위한 입풀기 영어 — 상황 미션, 네이티브 표현, 따라 말하기.">
+<title>Cruise English · 여행 영어 입풀기</title>
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <button class="brand" id="brandHome" aria-label="홈으로">
+        <span class="brand-dot">✦</span>
+        <span class="brand-en">Cruise English</span>
+      </button>
+      <span class="topbar-meta" id="topbarMeta">Singapore · February</span>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ══════════ HOME ══════════ -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">SINGAPORE · DISNEY CRUISE</span>
+          <h1>읽던 영어를,<br>입으로 꺼내는 10분</h1>
+          <p>2월, 미미와 함께하는 싱가포르. 공항부터 배 위까지, 실제로 말할 40문장.</p>
+        </div>
+        <div class="hero-waves" aria-hidden="true">
+          <svg viewBox="0 0 600 120" preserveAspectRatio="none">
+            <path d="M0,62 C90,30 150,92 240,66 C330,40 380,96 470,70 C530,52 570,68 600,58 L600,120 L0,120 Z" fill="rgba(255,255,255,.05)"/>
+            <path d="M0,86 C80,60 160,104 250,84 C340,64 420,104 510,86 C550,78 580,86 600,80 L600,120 L0,120 Z" fill="rgba(242,112,91,.16)"/>
+          </svg>
+        </div>
+        <div class="hero-stats">
+          <div><b id="statDone">0</b><span>/ 40 문장</span></div>
+          <i></i>
+          <div><b id="statSaved">0</b><span>찜한 문장</span></div>
+          <i></i>
+          <div><b id="statStreak">0</b><span>연속 입풀기</span></div>
+        </div>
+      </div>
+
+      <div class="timer-card">
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-label">
+            <span id="timerText">10:00</span>
+            <small id="timerSub">오늘의 10분</small>
+          </div>
+        </div>
+        <div class="timer-body">
+          <h2>입풀기 타이머</h2>
+          <p id="timerHint">시작을 누르고, 문장 하나씩 소리 내어 말해보세요. 10분이면 충분해요.</p>
+          <div class="timer-btns">
+            <button class="btn btn-navy" id="timerBtn">시작</button>
+            <button class="btn btn-ghost" id="timerReset" aria-label="타이머 초기화">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <button class="quick" id="quickRandom">
+          <span class="quick-ico">🎲</span>
+          <span><b>랜덤 5문장</b><small>전체에서 골라서</small></span>
+        </button>
+        <button class="quick" id="quickContinue">
+          <span class="quick-ico">▶</span>
+          <span><b>이어서 하기</b><small id="continueSub">마지막 지점부터</small></span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>상황별 코스</h2>
+        <span>8개 상황 · 40문장</span>
+      </div>
+      <div class="scenarios" id="scenarioList"></div>
+
+      <button class="ai-card" id="aiCard">
+        <span class="ai-badge">OPTIONAL</span>
+        <h3>AI 프리토킹</h3>
+        <p>설정에서 OpenAI 키를 넣으면, 크루즈·여행 상황으로 자유롭게 대화 연습을 할 수 있어요.</p>
+        <span class="ai-cta" id="aiCta">설정에서 켜기 →</span>
+      </button>
+
+      <p class="foot-note">English only, please 🛳️ — 2월 싱가포르에서 통하는 말들</p>
+    </section>
+
+    <!-- ══════════ PRACTICE ══════════ -->
+    <section class="view" id="view-practice" hidden>
+      <div class="practice-head">
+        <button class="icon-btn" id="practiceBack" aria-label="뒤로">←</button>
+        <div class="practice-title">
+          <span id="practiceKicker">공항 체크인 &amp; 입국</span>
+          <div class="dots" id="practiceDots"></div>
+        </div>
+        <button class="icon-btn star" id="practiceStar" aria-label="찜하기">☆</button>
+      </div>
+      <div id="practiceBody"></div>
+    </section>
+
+    <!-- ══════════ SAVED ══════════ -->
+    <section class="view" id="view-saved" hidden>
+      <div class="page-head">
+        <h1>찜한 문장</h1>
+        <p>내가 다시 말해보고 싶은 표현만 모았어요.</p>
+      </div>
+      <div class="saved-actions">
+        <button class="btn btn-navy" id="savedPractice">찜한 문장으로 연습</button>
+        <button class="btn btn-ghost" id="savedClear">전체 삭제</button>
+      </div>
+      <div id="savedList"></div>
+    </section>
+
+    <!-- ══════════ SETTINGS ══════════ -->
+    <section class="view" id="view-settings" hidden>
+      <div class="page-head">
+        <h1>설정</h1>
+        <p>목소리와 속도, 선택 기능을 내 입에 맞게.</p>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting">
+          <label for="voiceSelect">영어 목소리</label>
+          <select id="voiceSelect"></select>
+          <small>Premium · Enhanced · Natural 계열을 먼저 보여드려요.</small>
+        </div>
+        <div class="setting row">
+          <div>
+            <label for="slowToggle">느리게 듣기 (0.82×)</label>
+            <small>기본은 자연스러운 속도(0.98×)예요.</small>
+          </div>
+          <button class="switch" id="slowToggle" role="switch" aria-checked="false"><span></span></button>
+        </div>
+        <div class="setting row">
+          <div>
+            <label for="autoToggle">문장 자동 재생</label>
+            <small>카드를 넘기면 상대 말이 바로 나와요.</small>
+          </div>
+          <button class="switch" id="autoToggle" role="switch" aria-checked="true"><span></span></button>
+        </div>
+        <div class="setting row">
+          <div>
+            <label for="koToggle">한국어 해석 보기</label>
+            <small>끄면 상대 말 아래 해석이 숨겨져요.</small>
+          </div>
+          <button class="switch" id="koToggle" role="switch" aria-checked="true"><span></span></button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting">
+          <label for="apiKey">OpenAI API 키 <span class="opt">선택</span></label>
+          <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" spellcheck="false">
+          <small>키는 이 기기 브라우저에만 저장돼요. 없어도 모든 학습 기능은 그대로 동작해요.</small>
+        </div>
+        <div class="setting row">
+          <div>
+            <label>AI 프리토킹</label>
+            <small>키를 넣으면 홈에서 열려요.</small>
+          </div>
+          <button class="switch" id="aiToggle" role="switch" aria-checked="false"><span></span></button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting row">
+          <div>
+            <label>학습 기록 지우기</label>
+            <small>푼 문장, 찜, 타이머 기록이 사라져요.</small>
+          </div>
+          <button class="btn btn-ghost small" id="resetAll">초기화</button>
+        </div>
+      </div>
+
+      <p class="foot-note">아이폰은 Safari 공유 → <b>홈 화면에 추가</b>로 앱처럼 쓸 수 있어요.<br>만든 사람 · 윤민님의 Pickle · 2026</p>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-view="home"><span>◈</span>코스</button>
+    <button class="tab" data-view="saved"><span>☆</span>찜</button>
+    <button class="tab" data-view="settings"><span>⚙</span>설정</button>
+  </nav>
+</div>
+
+<!-- ══════════ ECHO SHEET ══════════ -->
+<div class="sheet" id="echoSheet" hidden>
+  <div class="sheet-card">
+    <button class="icon-btn sheet-close" id="echoClose" aria-label="닫기">✕</button>
+    <span class="eyebrow dark">SHADOWING · 3회</span>
+    <p class="echo-text" id="echoText"></p>
+    <p class="echo-ko" id="echoKo"></p>
+    <div class="echo-dots" id="echoDots"><i></i><i></i><i></i></div>
+    <div class="echo-btns">
+      <button class="btn btn-ghost" id="echoPlay">🔊 듣기</button>
+      <button class="btn btn-coral" id="echoMic">🎙 따라 말하기</button>
+    </div>
+    <p class="echo-status" id="echoStatus">문장을 듣고, 그대로 따라 말해보세요.</p>
+  </div>
+</div>
+
+<!-- ══════════ AI SHEET ══════════ -->
+<div class="sheet" id="aiSheet" hidden>
+  <div class="sheet-card chat-card">
+    <button class="icon-btn sheet-close" id="aiClose" aria-label="닫기">✕</button>
+    <span class="eyebrow dark">FREE TALK</span>
+    <h3>AI 프리토킹</h3>
+    <div class="chat-log" id="chatLog">
+      <div class="msg ai">Hi! Let's practise your travel English. You can start anywhere — the airport, the cruise terminal, or the pool deck. What would you like to talk about?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="영어로 말해보세요…" autocomplete="off">
+      <button class="btn btn-coral small" id="chatSend">보내기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

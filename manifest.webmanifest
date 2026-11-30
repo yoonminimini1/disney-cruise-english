@@ -1,0 +1,17 @@
+{
+  "name": "Cruise English — 여행 영어 입풀기",
+  "short_name": "Cruise English",
+  "description": "싱가포르 디즈니 크루즈 여행을 위한 입풀기 영어 — 상황 미션, 네이티브 표현, 따라 말하기.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf8f5",
+  "theme_color": "#1b2b48",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
